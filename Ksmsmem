@@ -1,0 +1,18 @@
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+local box = script.Parent:WaitForChild("SpeedBox")
+local button = script.Parent:WaitForChild("SetSpeedButton")
+
+button.MouseButton1Click:Connect(function()
+    local char = player.Character or player.CharacterAdded:Wait()
+    local hum = char:WaitForChild("Humanoid")
+
+    local speed = tonumber(box.Text)
+
+    if speed and speed >= 20 and speed <= 100 then
+        hum.WalkSpeed = speed
+    else
+        box.Text = "20 - 100 only"
+    end
+end)
